@@ -11,5 +11,4 @@ The build adds a hash of the CSS to the stylesheet URL. A CSS change automatical
 gets a new URL, while identical builds reuse the cached stylesheet.
 
 GitHub Pages serves the repository root on `main`. Commit the generated HTML
-alongside the source changes. React runs at build time, so the published page
-needs no client JavaScript.
+alongside the source changes. React runs at build time. The build inlines src/theme.js for the theme switch.
