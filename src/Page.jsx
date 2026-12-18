@@ -1,0 +1,43 @@
+import React from 'react'
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
+
+const links = [
+  { label: 'github', href: 'https://github.com/raffayshahid', icon: FiGithub },
+  { label: 'linkedin', href: 'https://www.linkedin.com/in/raffayshahid786/', icon: FiLinkedin },
+  { label: 'email', href: 'mailto:mrshahid@uwaterloo.ca', icon: FiMail },
+]
+
+export default function Page() {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>raffay shahid.</title>
+        <meta name="description" content="infra at notion. san francisco, previously nyc & toronto." />
+        <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+        <link rel="stylesheet" href="./src/style.css" />
+      </head>
+      <body>
+        <main>
+          <header>
+            <img src="./avatar.png" alt="" width="480" height="480" />
+            <div>
+              <h1>raffay shahid.</h1>
+              <p>infra at notion.</p>
+              <p>san francisco, previously nyc &amp; toronto.</p>
+            </div>
+          </header>
+          <nav aria-label="Contact">
+            {links.map(({ label, href, icon: Icon }) => (
+              <a key={label} href={href}>
+                <Icon aria-hidden="true" strokeWidth={1.65} />
+                {label}
+              </a>
+            ))}
+          </nav>
+        </main>
+      </body>
+    </html>
+  )
+}
