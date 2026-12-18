@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { build } from 'vite'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
@@ -8,3 +8,11 @@ await build({ build: { ssr: 'src/Page.jsx', outDir: '.build' } })
 const { default: Page } = await import('./.build/Page.js')
 const html = renderToStaticMarkup(createElement(Page))
 await writeFile('index.html', '<!doctype html>\n' + html + '\n')
+
+// SVG favicons must embed their image to work in a browser tab.
+const icon = await readFile('favicon.png', 'base64')
+await writeFile('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>@media (prefers-color-scheme: dark) { image { filter: invert(1); } }</style>
+  <image width="64" height="64" href="data:image/png;base64,${icon}"/>
+</svg>
+`)

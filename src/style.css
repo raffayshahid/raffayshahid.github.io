@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light dark;
+  --muted: #595955;
   font: 100%/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: #1d1d1b;
   background: #fafaf8;
@@ -36,7 +38,7 @@ h1 {
 }
 
 p { margin: 0; }
-p + p { color: #595955; text-wrap: balance; }
+p + p { color: var(--muted); text-wrap: balance; }
 
 nav {
   display: flex;
@@ -55,7 +57,7 @@ a {
   text-underline-offset: .23em;
 }
 
-svg { color: #595955; }
+svg { color: var(--muted); }
 a:hover, a:focus-visible { text-decoration: underline; }
 a:hover svg, a:focus-visible svg { color: inherit; }
 a:focus-visible { outline-offset: .25rem; }
@@ -63,4 +65,17 @@ a:focus-visible { outline-offset: .25rem; }
 @media (max-width: 360px) {
   main { --portrait: 6.5rem; padding-inline: 4vw; }
   p { font-size: .875rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #171716;
+    color: #f5f5f2;
+    --muted: #b9b9b3;
+  }
+
+  img {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
 }

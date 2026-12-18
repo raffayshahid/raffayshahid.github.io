@@ -16,6 +16,7 @@ export default function Page() {
         <title>raffay shahid.</title>
         <meta name="description" content="infra at notion. san francisco, previously nyc & toronto." />
         <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+        <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
         <link rel="stylesheet" href="./src/style.css" />
       </head>
       <body>
