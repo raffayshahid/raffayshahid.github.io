@@ -16,8 +16,7 @@ export default function Page({ stylesheet = './src/style.css', themeScript }) {
         {themeScript && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
         <title>raffay shahid.</title>
         <meta name="description" content="infra at notion. san francisco, previously nyc & toronto." />
-        <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=2" />
-        <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=2" />
+        <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=3" />
         <link rel="stylesheet" href={stylesheet} />
       </head>
       <body>
