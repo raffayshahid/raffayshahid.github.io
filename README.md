@@ -3,12 +3,20 @@
 Edit the introduction and contact links in `src/Page.jsx`. The layout lives in
 `src/style.css`. The portrait and browser icon are `avatar.png` and `favicon.png`.
 
-1. Run `npm ci` with Node 26.
+1. Run `npm ci` with the latest Node.js LTS.
 2. Run `npm run dev` to preview the React page at `/dev.html`.
-3. Run `npm run build` to regenerate `index.html` before committing.
+3. Run `npm run build` to regenerate `index.html` and `uses/index.html` locally.
 
 The build adds a hash of the CSS to the stylesheet URL. A CSS change automatically
 gets a new URL, while identical builds reuse the cached stylesheet.
 
-GitHub Pages serves the repository root on `main`. Commit the generated HTML
-alongside the source changes. React runs at build time. The build inlines src/theme.js for the theme switch.
+## Deployment
+
+Each push to `main` runs [Deploy website](.github/workflows/pages.yml).
+GitHub Actions checks for the latest Node.js LTS, installs dependencies from
+the lockfile, builds both pages and publishes the static files to GitHub Pages.
+React runs only during the build. The generated HTML is still tracked for
+local previews, so commit it with source changes.
+
+To rebuild without a commit, select **Actions → Deploy website → Run workflow**
+on `main`. Keep the Pages source set to **GitHub Actions**.
