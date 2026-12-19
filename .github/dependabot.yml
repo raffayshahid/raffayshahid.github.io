@@ -1,12 +1,12 @@
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: npm # GitHub uses this identifier for pnpm
     directory: /
     schedule:
       interval: weekly
       day: monday
     groups:
-      npm-minor-and-patch:
+      pnpm-minor-and-patch:
         update-types: [minor, patch]
       react-major:
         patterns: [react, react-dom]

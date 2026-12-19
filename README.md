@@ -3,9 +3,11 @@
 Edit the introduction and contact links in `src/Page.jsx`. The layout lives in
 `src/style.css`. The portrait and browser icon are `avatar.png` and `favicon.png`.
 
-1. Run `npm ci` with the latest Node.js LTS.
-2. Run `npm run dev` to preview the React page at `/dev.html`.
-3. Run `npm run build` to regenerate `index.html` and `uses/index.html` locally.
+Use the latest Node.js LTS and [pnpm](https://pnpm.io/installation) as pinned in `package.json`.
+
+1. Run `pnpm install --frozen-lockfile`.
+2. Run `pnpm run dev` to preview the React page at `/dev.html`.
+3. Run `pnpm run build` to regenerate `index.html` and `uses/index.html` locally.
 
 The build adds a hash of the CSS to the stylesheet URL. A CSS change automatically
 gets a new URL, while identical builds reuse the cached stylesheet.
@@ -14,7 +16,7 @@ gets a new URL, while identical builds reuse the cached stylesheet.
 
 Each push to `main` runs [Deploy website](.github/workflows/pages.yml).
 GitHub Actions checks for the latest Node.js LTS, installs dependencies from
-the lockfile, builds both pages and publishes the static files to GitHub Pages.
+`pnpm-lock.yaml`, builds both pages and publishes the static files to GitHub Pages.
 React runs only during the build. The generated HTML is still tracked for
 local previews, so commit it with source changes.
 
@@ -23,7 +25,7 @@ on `main`. Keep the Pages source set to **GitHub Actions**.
 
 ## Dependency updates
 
-[Dependabot](.github/dependabot.yml) checks npm packages and GitHub Actions
+[Dependabot](.github/dependabot.yml) checks pnpm dependencies and GitHub Actions
 every Monday. Minor and patch updates are grouped by ecosystem. React and
 React DOM stay together for major upgrades. Security fixes can arrive
 between scheduled checks.
