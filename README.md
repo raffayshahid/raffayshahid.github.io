@@ -20,3 +20,13 @@ local previews, so commit it with source changes.
 
 To rebuild without a commit, select **Actions → Deploy website → Run workflow**
 on `main`. Keep the Pages source set to **GitHub Actions**.
+
+## Dependency updates
+
+[Dependabot](.github/dependabot.yml) checks npm packages and GitHub Actions
+every Monday. Minor and patch updates are grouped by ecosystem. React and
+React DOM stay together for major upgrades. Security fixes can arrive
+between scheduled checks.
+
+Pull requests build both pages without publishing them. Review the changes
+and the build result before merging into `main`, which deploys the site.
