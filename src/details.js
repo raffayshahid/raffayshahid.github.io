@@ -8,7 +8,7 @@
       if (document.hidden) return
       portrait.classList.add('greeting')
       setTimeout(() => portrait.classList.remove('greeting'), 800)
-    }, 2000)
+    }, 850) // The CSS wink follows the tilt by 150ms, starting at 1s.
   }, { once: true })
 
   function show(city) {
