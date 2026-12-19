@@ -13,7 +13,8 @@
 
   function show(city) {
     hide()
-    const time = city.querySelector('time')
+    const card = city.querySelector('.city-card')
+    const time = card.querySelector('time')
     const clock = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/' + city.dataset.zone,
       hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
@@ -23,9 +24,12 @@
     }
     update()
     city.setAttribute('aria-expanded', 'true')
-    const center = city.offsetLeft + city.offsetWidth / 2
-    const limit = city.offsetParent.clientWidth - time.offsetWidth
-    time.style.left = Math.max(0, Math.min(center - time.offsetWidth / 2, limit)) + 'px'
+    const bounds = city.getBoundingClientRect()
+    const line = city.offsetParent.getBoundingClientRect()
+    const center = bounds.left + bounds.width / 2
+    const limit = document.documentElement.clientWidth - card.offsetWidth - 8
+    card.style.left = Math.max(8, Math.min(center - card.offsetWidth / 2, limit)) - line.left + 'px'
+    card.classList.toggle('above', line.bottom + card.offsetHeight + 8 > innerHeight)
     ticking = setInterval(update, 1000)
   }
 

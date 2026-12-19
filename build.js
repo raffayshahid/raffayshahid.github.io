@@ -9,7 +9,9 @@ await build({ build: { ssr: 'src/Page.jsx', outDir: '.build' } })
 const { default: Page } = await import('./.build/Page.js')
 const css = await readFile('src/style.css')
 const version = createHash('sha256').update(css).digest('hex').slice(0, 16)
-const scripts = await Promise.all(['theme', 'email', 'details'].map(name => readFile(`src/${name}.js`, 'utf8')))
+const script = name => readFile(`src/${name}.js`, 'utf8')
+const shared = (await Promise.all(['theme', 'commands', 'email'].map(script))).join(';\n')
+const homepage = shared + ';\n' + await script('details')
 const outDir = '.build/site'
 await mkdir(`${outDir}/uses`, { recursive: true })
 await mkdir(`${outDir}/src`, { recursive: true })
@@ -21,7 +23,7 @@ for (const file of ['avatar.png', 'favicon.png', 'social.png', 'CNAME']) {
 for (const uses of [false, true]) {
   const html = renderToStaticMarkup(createElement(Page, {
     uses,
-    pageScript: uses ? scripts[0] : scripts.join(';\n'),
+    pageScript: uses ? shared : homepage,
     stylesheet: `${uses ? '..' : '.'}/src/style.css?v=${version}`,
   }))
   const path = uses ? 'uses/index.html' : 'index.html'

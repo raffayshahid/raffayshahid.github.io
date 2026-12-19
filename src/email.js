@@ -14,11 +14,11 @@
     }
 
     const status = document.querySelector('[role="status"]')
-    link.classList.add('copied')
+    document.body.classList.add('copied')
     status.textContent = 'Email address copied'
     clearTimeout(reset)
     reset = setTimeout(() => {
-      link.classList.remove('copied')
+      document.body.classList.remove('copied')
       status.textContent = ''
     }, 1800)
   })

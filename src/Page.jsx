@@ -1,19 +1,54 @@
 import React from 'react'
-import { FiCheck, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun, FiTerminal } from 'react-icons/fi'
+import Skyline from './Skyline.jsx'
+import { FiCommand, FiHome, FiCheck, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun, FiTerminal } from 'react-icons/fi'
 
+const home = { label: 'home', href: '/', icon: FiHome, key: 'H', hint: 'go home' }
 const links = [
-  { label: 'github', href: 'https://github.com/raffayshahid', icon: FiGithub },
-  { label: 'linkedin', href: 'https://www.linkedin.com/in/raffayshahid786/', icon: FiLinkedin },
-  { label: 'email', href: 'mailto:mrshahid@uwaterloo.ca', icon: FiMail },
-  { label: 'uses', href: '/uses/', icon: FiTerminal },
+  { label: 'github', key: 'G', hint: 'github', href: 'https://github.com/raffayshahid', icon: FiGithub },
+  { label: 'linkedin', key: 'L', hint: 'linkedin', href: 'https://www.linkedin.com/in/raffayshahid786/', icon: FiLinkedin },
+  { label: 'email', key: 'E', hint: 'copy email', href: 'mailto:mrshahid@uwaterloo.ca', icon: FiMail },
+  { label: 'uses', key: 'U', hint: 'view setup', href: '/uses/', icon: FiTerminal },
 ]
+
+function Hint({ children, shortcut }) {
+  return (
+    <span className="hint" aria-hidden="true">
+      {children} <kbd className="combo">⌘K</kbd>
+      {shortcut && <> then <kbd>{shortcut}</kbd></>}
+    </span>
+  )
+}
+
+function Commands({ uses }) {
+  const items = links.map(link => uses && link.label === 'uses' ? home : link)
+  return (
+    <>
+      <button id="commands" className="tool" aria-label="Commands" aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+k Control+k">
+        <FiCommand aria-hidden="true" /><Hint>commands</Hint>
+      </button>
+      <dialog id="palette" aria-label="Commands">
+        <div className="palette-title">commands<button aria-label="Close commands">esc</button></div>
+        {items.map(({ label, href, icon: Icon, key, hint }) => (
+          <a href={href} key={key} data-key={key} aria-keyshortcuts={key}>
+            <Icon aria-hidden="true" />{label === 'email' ? hint : label}<kbd>{key}</kbd>
+          </a>
+        ))}
+        <button data-key="D"><FiSun aria-hidden="true" />toggle theme<kbd>D</kbd></button>
+      </dialog>
+    </>
+  )
+}
 
 function City({ name, zone }) {
   const id = zone + '-time'
   return (
     <button type="button" className="city" data-zone={zone} aria-label={name}
       aria-expanded="false" aria-describedby={id}>
-      {name}<time id={id} role="tooltip" />
+      {name}
+      <span className="city-card" id={id} role="tooltip">
+        <Skyline zone={zone} /><time />
+      </span>
     </button>
   )
 }
@@ -27,7 +62,7 @@ function Uses() {
   ]
   return (
     <main className="uses">
-      <a href="../">← raffay shahid.</a>
+      <a href="/">← raffay shahid.<Hint shortcut="H">go home</Hint></a>
       <h1>uses.</h1>
       <dl>
         {setup.map(([label, tool, detail]) => (
@@ -65,7 +100,9 @@ export default function Page({ uses = false, stylesheet = './src/style.css', pag
         <link rel="stylesheet" href={stylesheet} />
       </head>
       <body>
-        <button id="theme-toggle" type="button">
+        <Commands uses={uses} />
+        <button id="theme-toggle" className="tool" type="button">
+          <Hint shortcut="D">toggle theme</Hint>
           <span className="moon"><FiMoon aria-hidden="true" /><span>Switch to dark mode</span></span>
           <span className="sun"><FiSun aria-hidden="true" /><span>Switch to light mode</span></span>
         </button>
@@ -89,17 +126,17 @@ export default function Page({ uses = false, stylesheet = './src/style.css', pag
             </div>
           </header>
           <nav aria-label="Links">
-            {links.map(({ label, href, icon: Icon }) => (
+            {links.map(({ label, href, icon: Icon, key, hint }) => (
               <a key={label} href={href}>
                 <Icon aria-hidden="true" strokeWidth={1.65} />
-                {label}
+                {label}<Hint shortcut={key}>{hint}</Hint>
                 {label === 'email' && <FiCheck className="check" aria-hidden="true" />}
               </a>
             ))}
           </nav>
-          <span className="sr-only" role="status" />
         </main>
         )}
+        <span className="sr-only" role="status" />
       </body>
     </html>
   )

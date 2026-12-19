@@ -44,7 +44,7 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin: 1.6rem 0 0 calc(var(--portrait) + var(--gap));
+  margin: 2.1rem 0 0 calc(var(--portrait) + var(--gap));
 }
 
 a {
@@ -78,7 +78,7 @@ a:focus-visible { outline-offset: .25rem; }
   p { font-size: .875rem; }
 }
 
-#theme-toggle {
+.tool {
   display: none;
   position: absolute;
   top: clamp(.5rem, 2vw, 1.5rem);
@@ -94,10 +94,10 @@ a:focus-visible { outline-offset: .25rem; }
   font-size: 1.2rem;
 }
 
-[data-theme] #theme-toggle { display: grid; }
-#theme-toggle svg { display: block; stroke-width: 1.6; }
-#theme-toggle:hover svg, #theme-toggle:focus-visible svg { color: inherit; }
-.sr-only, #theme-toggle span span {
+[data-theme] .tool { display: grid; }
+.tool svg { display: block; stroke-width: 1.6; }
+.tool:hover svg, .tool:focus-visible svg { color: inherit; }
+body:not(.copied) .sr-only, #theme-toggle span span {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -153,20 +153,32 @@ a:focus-visible { outline-offset: .25rem; }
 
 .location { position: relative; }
 .city { white-space: nowrap; }
-.city time {
-  display: none;
-  position: absolute;
-  top: calc(100% + .15rem);
-  left: 0;
-  background: #31312f;
-  color: white;
-  padding: .22rem .55rem;
-  border-radius: .35rem;
+.city-card, .hint, .copied [role="status"] {
+  background: #212120;
+  color: #fff;
+  border-radius: .4rem;
+  box-shadow: 0 2px 8px #0002;
   font-size: .8rem;
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   pointer-events: none;
 }
-.city[aria-expanded="true"] time { display: block; }
+.city-card, .hint {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: .4rem;
+  padding: .32rem .55rem;
+}
+.city-card {
+  top: calc(100% + 2px);
+  font-variant-numeric: tabular-nums;
+  gap: .65rem;
+  padding: 3px .7rem 3px .5rem;
+}
+.city-card svg { color: inherit; width: 58px; height: 26px; }
+.city-card.above { top: auto; bottom: calc(100% + .35rem); }
+.city[aria-expanded="true"] .city-card { display: flex; }
 button:focus-visible { outline-offset: .2rem; }
 .uses { max-width: 25rem; padding-top: clamp(3rem, 17svh, 10rem); }
 .uses a { width: fit-content; font-size: .9rem; margin-bottom: 2rem; }
@@ -175,3 +187,57 @@ button:focus-visible { outline-offset: .2rem; }
 .uses dd { margin: 0; font-weight: 600; }
 .uses a, .uses dt, .uses small { color: var(--muted); }
 .uses small { display: block; font-size: .9rem; font-weight: 400; }
+
+#commands { right: calc(clamp(.5rem, 2vw, 1.5rem) + 44px); }
+main a { position: relative; }
+.hint { font-size: .75rem; bottom: calc(100% + .2rem); left: -1rem; }
+@media (min-width: 640px) {
+  main a .hint { left: calc(100% + .5rem); bottom: auto; }
+}
+.tool .hint { top: 100%; right: 0; bottom: auto; left: auto; }
+kbd {
+  font: 500 .75rem/1.4 system-ui, sans-serif;
+  padding: 0 .28rem;
+  border-radius: .23rem;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+@media (hover: hover) {
+  :is(main a, .tool):hover .hint { display: flex; }
+}
+:is(main a, .tool):focus-visible .hint { display: flex; }
+
+.copied [role="status"] {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .4rem .7rem;
+}
+
+#palette {
+  width: min(22rem, 86vw);
+  padding: .45rem;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: .8rem;
+  box-shadow: 0 16px 60px #0003;
+}
+#palette::backdrop { background: #0004; }
+#palette button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
+.palette-title, #palette [data-key] {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .6rem .75rem;
+  margin: 0;
+  border-radius: .4rem;
+}
+.palette-title { justify-content: space-between; color: var(--muted); font-size: .82rem; }
+#palette [data-key] { box-sizing: border-box; width: 100%; }
+#palette [data-key]:is(:hover, :focus) {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  outline-offset: -2px;
+  outline-color: var(--muted);
+}
+#palette kbd { margin-left: auto; color: var(--muted); }
