@@ -1,10 +1,11 @@
 import React from 'react'
-import { FiCheck, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun } from 'react-icons/fi'
+import { FiCheck, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun, FiTerminal } from 'react-icons/fi'
 
 const links = [
   { label: 'github', href: 'https://github.com/raffayshahid', icon: FiGithub },
   { label: 'linkedin', href: 'https://www.linkedin.com/in/raffayshahid786/', icon: FiLinkedin },
   { label: 'email', href: 'mailto:mrshahid@uwaterloo.ca', icon: FiMail },
+  { label: 'uses', href: '/uses/', icon: FiTerminal },
 ]
 
 function City({ name, zone }) {
@@ -87,7 +88,7 @@ export default function Page({ uses = false, stylesheet = './src/style.css', pag
               </p>
             </div>
           </header>
-          <nav aria-label="Contact">
+          <nav aria-label="Links">
             {links.map(({ label, href, icon: Icon }) => (
               <a key={label} href={href}>
                 <Icon aria-hidden="true" strokeWidth={1.65} />
