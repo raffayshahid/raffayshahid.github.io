@@ -96,6 +96,7 @@ export default function Page({ uses = false, stylesheet = './src/style.css', pag
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {pageScript && <script dangerouslySetInnerHTML={{ __html: pageScript }} />}
+        {!uses && <meta name="google-site-verification" content="HOzEbe3yGHhIgk4c80zA0kPohrnXCi9IQ5Blthv1tME" />}
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta property="og:title" content={title} />
