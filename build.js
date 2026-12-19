@@ -1,21 +1,34 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { build } from 'vite'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { build, preview } from 'vite'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 
-// Compile JSX for Node, then publish a single static document to GitHub Pages.
+// Vite clears .build on each build. Only the site subdirectory is published.
 await build({ build: { ssr: 'src/Page.jsx', outDir: '.build' } })
 const { default: Page } = await import('./.build/Page.js')
 const css = await readFile('src/style.css')
 const version = createHash('sha256').update(css).digest('hex').slice(0, 16)
 const scripts = await Promise.all(['theme', 'email', 'details'].map(name => readFile(`src/${name}.js`, 'utf8')))
-await mkdir('uses', { recursive: true })
+const outDir = '.build/site'
+await mkdir(`${outDir}/uses`, { recursive: true })
+await mkdir(`${outDir}/src`, { recursive: true })
+await writeFile(`${outDir}/src/style.css`, css)
+for (const file of ['avatar.png', 'favicon.png', 'social.png', 'CNAME']) {
+  await copyFile(file, `${outDir}/${file}`)
+}
+
 for (const uses of [false, true]) {
   const html = renderToStaticMarkup(createElement(Page, {
     uses,
     pageScript: uses ? scripts[0] : scripts.join(';\n'),
     stylesheet: `${uses ? '..' : '.'}/src/style.css?v=${version}`,
   }))
-  await writeFile(uses ? 'uses/index.html' : 'index.html', '<!doctype html>\n' + html + '\n')
+  const path = uses ? 'uses/index.html' : 'index.html'
+  await writeFile(`${outDir}/${path}`, '<!doctype html>\n' + html + '\n')
+}
+
+if (process.argv.includes('--dev')) {
+  const server = await preview({ build: { outDir }, appType: 'mpa' })
+  server.printUrls()
 }

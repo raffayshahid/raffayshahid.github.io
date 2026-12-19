@@ -6,8 +6,9 @@ Edit the introduction and contact links in `src/Page.jsx`. The layout lives in
 Use the latest Node.js LTS and [pnpm](https://pnpm.io/installation) as pinned in `package.json`.
 
 1. Run `pnpm install --frozen-lockfile`.
-2. Run `pnpm run dev` to preview the React page at `/dev.html`.
-3. Run `pnpm run build` to regenerate `index.html` and `uses/index.html` locally.
+2. Run `pnpm dev` on macOS and open the printed URL to preview `/` and `/uses/`.
+   Edits to `src/` or `build.js` restart the preview. Refresh to see changes.
+3. Run `pnpm build` to generate the static site in `.build/site/`.
 
 The build adds a hash of the CSS to the stylesheet URL. A CSS change automatically
 gets a new URL, while identical builds reuse the cached stylesheet.
@@ -17,8 +18,8 @@ gets a new URL, while identical builds reuse the cached stylesheet.
 Each push to `main` runs [Deploy website](.github/workflows/pages.yml).
 GitHub Actions checks for the latest Node.js LTS, installs dependencies from
 `pnpm-lock.yaml`, builds both pages and publishes the static files to GitHub Pages.
-React runs only during the build. The generated HTML is still tracked for
-local previews, so commit it with source changes.
+React runs only during the build. Commit source changes only. Generated HTML
+stays in the ignored build directory.
 
 To rebuild without a commit, select **Actions → Deploy website → Run workflow**
 on `main`. Keep the Pages source set to **GitHub Actions**.

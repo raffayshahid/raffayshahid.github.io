@@ -4,7 +4,7 @@
   "packageManager": "pnpm@12.30.1",
   "type": "module",
   "scripts": {
-    "dev": "vite --open /dev.html",
+    "dev": "node --watch-path=src --watch-path=build.js build.js --dev",
     "build": "node build.js"
   },
   "dependencies": {

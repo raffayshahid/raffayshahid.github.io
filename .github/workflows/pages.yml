@@ -29,17 +29,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
-      - name: Collect static files
-        run: |
-          mkdir -p _site/src _site/uses
-          cp index.html avatar.png favicon.png social.png portrait.png CNAME _site/
-          cp src/style.css _site/src/
-          cp uses/index.html _site/uses/
-          cp -R assets css js _site/
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
-          path: _site
+          path: .build/site
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
