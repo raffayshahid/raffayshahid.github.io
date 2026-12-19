@@ -15,7 +15,7 @@ export default function Page({ stylesheet = './src/style.css', themeScript }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {themeScript && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
         <title>raffay shahid.</title>
-        <meta name="description" content="infra at notion. san francisco, previously nyc & toronto." />
+        <meta name="description" content="infra @ notion. san francisco, previously nyc & toronto." />
         <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=4" />
         <link rel="stylesheet" href={stylesheet} />
       </head>
@@ -29,7 +29,7 @@ export default function Page({ stylesheet = './src/style.css', themeScript }) {
             <img src="./avatar.png" alt="" width="480" height="480" />
             <div>
               <h1>raffay shahid.</h1>
-              <p>infra at notion.</p>
+              <p>infra @ notion.</p>
               <p>san francisco, previously nyc &amp; toronto.</p>
             </div>
           </header>
