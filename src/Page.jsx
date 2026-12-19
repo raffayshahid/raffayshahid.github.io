@@ -1,6 +1,6 @@
 import React from 'react'
 import Skyline from './Skyline.jsx'
-import { FiCommand, FiHome, FiCheck, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun, FiTerminal } from 'react-icons/fi'
+import { FiSearch, FiHome, FiCheck, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun, FiTerminal } from 'react-icons/fi'
 
 const home = { label: 'home', href: '/', icon: FiHome, key: 'H', hint: 'go home' }
 const links = [
@@ -14,7 +14,7 @@ function Hint({ children, shortcut }) {
   return (
     <span className="hint" aria-hidden="true">
       {children} <kbd className="combo">⌘K</kbd>
-      {shortcut && <> then <kbd>{shortcut}</kbd></>}
+      {shortcut && <> <kbd>{shortcut}</kbd> <kbd>↵</kbd></>}
     </span>
   )
 }
@@ -23,18 +23,29 @@ function Commands({ uses }) {
   const items = links.map(link => uses && link.label === 'uses' ? home : link)
   return (
     <>
-      <button id="commands" className="tool" aria-label="Commands" aria-haspopup="dialog"
+      <button id="commands" className="tool" aria-label="Search commands" aria-haspopup="dialog"
         aria-keyshortcuts="Meta+k Control+k">
-        <FiCommand aria-hidden="true" /><Hint>commands</Hint>
+        <FiSearch aria-hidden="true" /><Hint>search</Hint>
       </button>
-      <dialog id="palette" aria-label="Commands">
-        <div className="palette-title">commands<button aria-label="Close commands">esc</button></div>
-        {items.map(({ label, href, icon: Icon, key, hint }) => (
-          <a href={href} key={key} data-key={key} aria-keyshortcuts={key}>
-            <Icon aria-hidden="true" />{label === 'email' ? hint : label}<kbd>{key}</kbd>
-          </a>
-        ))}
-        <button data-key="D"><FiSun aria-hidden="true" />toggle theme<kbd>D</kbd></button>
+      <dialog id="palette" aria-label="Search commands">
+        <div className="search-bar">
+          <FiSearch aria-hidden="true" />
+          <input role="combobox" aria-label="Search commands" placeholder="search commands…"
+            aria-controls="results" aria-expanded="true" aria-autocomplete="list"
+            autoFocus autoComplete="off" spellCheck={false} />
+          <button aria-label="Close search">esc</button>
+        </div>
+        <div id="results" role="listbox" aria-label="Commands">
+          {items.map(({ label, href, icon: Icon, key, hint }) => (
+            <a href={href} key={key} id={key} role="option" tabIndex={-1} data-search={label + ' ' + hint}>
+              <Icon aria-hidden="true" />{label === 'email' ? hint : label}<kbd aria-hidden="true">{key}</kbd>
+            </a>
+          ))}
+          <button id="D" role="option" tabIndex={-1} data-search="toggle theme dark light mode">
+            <FiSun aria-hidden="true" />toggle theme<kbd aria-hidden="true">D</kbd>
+          </button>
+        </div>
+        <div className="empty" aria-live="polite" hidden>no matching commands</div>
       </dialog>
     </>
   )

@@ -15,10 +15,9 @@ gets a new URL, while identical builds reuse the cached stylesheet.
 
 ## Shortcuts
 
-Press ⌘K or Ctrl+K, or select the command button beside the theme toggle.
-Use the arrow keys and Enter, or press G for GitHub, L for LinkedIn, E to
-copy the email address, D for the theme, and U for the uses page. On the
-uses page, H returns home. Escape closes the menu.
+Press ⌘K or Ctrl+K, or select the search button beside the theme toggle.
+Type to filter commands, use ↑ or ↓ to select a match and press Enter to run it.
+A single letter selects the corresponding shortcut. Escape closes search.
 
 Hover, focus or tap a city for its skyline and local time. The illustrations
 live in `src/Skyline.jsx`.
