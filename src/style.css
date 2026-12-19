@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --muted: #595955;
   font: 100%/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: #1d1d1b;
@@ -106,7 +106,6 @@ a:focus-visible { outline-offset: .25rem; }
 }
 
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
-[data-theme="light"] { color-scheme: light; }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -118,13 +117,4 @@ a:focus-visible { outline-offset: .25rem; }
 [data-theme="dark"] img {
   filter: invert(1);
   mix-blend-mode: screen;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    background: #171716;
-    color: #f5f5f2;
-    --muted: #b9b9b3;
-  }
-  :root:not([data-theme]) img { filter: invert(1); mix-blend-mode: screen; }
 }
