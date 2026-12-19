@@ -1,5 +1,5 @@
 import React from 'react'
-import { FiGithub, FiLinkedin, FiMail, FiMoon, FiSun } from 'react-icons/fi'
+import { FiCheck, FiGithub, FiLinkedin, FiMail, FiMoon, FiSun } from 'react-icons/fi'
 
 const links = [
   { label: 'github', href: 'https://github.com/raffayshahid', icon: FiGithub },
@@ -7,13 +7,13 @@ const links = [
   { label: 'email', href: 'mailto:mrshahid@uwaterloo.ca', icon: FiMail },
 ]
 
-export default function Page({ stylesheet = './src/style.css', themeScript }) {
+export default function Page({ stylesheet = './src/style.css', pageScript }) {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {themeScript && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
+        {pageScript && <script dangerouslySetInnerHTML={{ __html: pageScript }} />}
         <title>raffay shahid.</title>
         <meta name="description" content="infra @ notion. san francisco, previously nyc & toronto." />
         <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=4" />
@@ -38,9 +38,11 @@ export default function Page({ stylesheet = './src/style.css', themeScript }) {
               <a key={label} href={href}>
                 <Icon aria-hidden="true" strokeWidth={1.65} />
                 {label}
+                {label === 'email' && <FiCheck className="check" aria-hidden="true" />}
               </a>
             ))}
           </nav>
+          <span className="sr-only" role="status" />
         </main>
       </body>
     </html>

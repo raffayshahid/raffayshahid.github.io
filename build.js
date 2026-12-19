@@ -10,5 +10,9 @@ const { default: Page } = await import('./.build/Page.js')
 const css = await readFile('src/style.css')
 const version = createHash('sha256').update(css).digest('hex').slice(0, 16)
 const themeScript = await readFile('src/theme.js', 'utf8')
-const html = renderToStaticMarkup(createElement(Page, { themeScript, stylesheet: `./src/style.css?v=${version}` }))
+const emailScript = await readFile('src/email.js', 'utf8')
+const html = renderToStaticMarkup(createElement(Page, {
+  pageScript: [themeScript, emailScript].join(';\n'),
+  stylesheet: `./src/style.css?v=${version}`,
+}))
 await writeFile('index.html', '<!doctype html>\n' + html + '\n')
